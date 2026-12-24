@@ -1,7 +1,23 @@
 import 'package:material_ui/material_ui.dart';
+import 'services/supabase_service.dart';
 
-void main() {
-  runApp(const MyApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  debugPrint('Starting Supabase initialization...');
+
+  try {
+    await SupabaseService.initialize().timeout(
+      const Duration(seconds: 30),
+    );
+
+    debugPrint('CampusFix Supabase initialized');
+
+    runApp(const MyApp());
+  } catch (e) {
+    debugPrint('Supabase initialization failed: $e');
+    rethrow;
+  }
 }
 
 class MyApp extends StatelessWidget {
