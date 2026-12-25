@@ -1,8 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_localizations/flutter_localizations.dart' as localizations;
 import 'student/login_screen.dart';
+import 'services/supabase_service.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await SupabaseService.initialize();
+
+  debugPrint('CampusFix Supabase initialized');
+
   runApp(const MyApp());
 }
 
